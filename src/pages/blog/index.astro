@@ -1,0 +1,396 @@
+---
+// src/pages/blog/index.astro — Índice del Blog de MCA Gases
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NavBlog from "../../components/NavBlog.astro";
+---
+
+<BaseLayout
+  title="Blog MCA Gases — Conocimiento Técnico y Normativo en Gases Medicinales"
+  description="Artículos técnicos, novedades normativas y mejores prácticas en gestión de infraestructura de gases medicinales para hospitales y clínicas en Chile."
+  canonical="https://www.mcagases.cl/blog"
+>
+  <NavBlog activePage="blog-index" />
+
+  <div class="blog-container">
+
+    <!-- HERO -->
+    <header class="blog-hero">
+      <div class="blog-hero-bg" aria-hidden="true"></div>
+      <div class="blog-hero-content reveal-up" style="--delay:0s">
+        <p class="blog-hero-label">Recursos técnicos</p>
+        <h1>Conocimiento que salva vidas</h1>
+        <p class="blog-hero-sub">
+          Artículos técnicos, novedades normativas y mejores prácticas en la gestión
+          de infraestructura de gases medicinales.
+        </p>
+      </div>
+    </header>
+
+    <!-- GRID DE ARTÍCULOS -->
+    <main class="blog-grid" aria-label="Artículos del blog">
+
+      <!-- ARTÍCULO 1 — Seguridad Clínica (enlaza a Blog-1) -->
+      <a href="/blog/mantenimiento-preventivo" class="post-card reveal-up" style="--delay:0.05s" aria-label="Leer: La importancia del mantenimiento preventivo en gases medicinales">
+        <div class="post-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1580281658223-9b93f18ae9ae?w=680&q=75"
+            alt="Técnico realizando mantenimiento en instalaciones hospitalarias"
+            class="post-img"
+            loading="lazy"
+            width="680" height="400"
+          />
+          <span class="post-img-overlay" aria-hidden="true"></span>
+        </div>
+        <div class="post-content">
+          <p class="post-category">Seguridad Clínica</p>
+          <h2 class="post-title">La importancia del mantenimiento preventivo en gases medicinales</h2>
+          <p class="post-excerpt">
+            Descubra por qué el mantenimiento periódico es clave para la seguridad de los pacientes
+            y la continuidad operacional de su establecimiento.
+          </p>
+          <div class="post-meta">
+            <time datetime="2026-06">Junio 2026</time>
+            <span class="read-more">
+              Leer más
+              <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="14" height="14">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- ARTÍCULO 2 — Próximamente -->
+      <article class="post-card post-card--soon reveal-up" style="--delay:0.13s" aria-label="Próximamente: ASSE 6040 el estándar de oro">
+        <div class="post-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=680&q=75"
+            alt="Normativa y estándares internacionales de gases clínicos"
+            class="post-img"
+            loading="lazy"
+            width="680" height="400"
+          />
+          <span class="post-img-overlay" aria-hidden="true"></span>
+          <span class="post-soon-badge" aria-label="Próximamente">Próximamente</span>
+        </div>
+        <div class="post-content">
+          <p class="post-category">Normativa</p>
+          <h2 class="post-title">ASSE 6040: El estándar de oro en mantenimiento de gases clínicos</h2>
+          <p class="post-excerpt">
+            Análisis profundo sobre qué significa contar con personal certificado bajo la norma
+            internacional ASSE 6040 en Chile.
+          </p>
+          <div class="post-meta">
+            <time>Próximamente</time>
+            <span class="read-more read-more--muted">Ver adelanto →</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARTÍCULO 3 — Próximamente -->
+      <article class="post-card post-card--soon reveal-up" style="--delay:0.21s" aria-label="Próximamente: Cómo optimizar la red de gases">
+        <div class="post-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=680&q=75"
+            alt="Infraestructura hospitalaria de alta complejidad"
+            class="post-img"
+            loading="lazy"
+            width="680" height="400"
+          />
+          <span class="post-img-overlay" aria-hidden="true"></span>
+          <span class="post-soon-badge" aria-label="Próximamente">Próximamente</span>
+        </div>
+        <div class="post-content">
+          <p class="post-category">Infraestructura</p>
+          <h2 class="post-title">Cómo optimizar la red de gases en hospitales de alta complejidad</h2>
+          <p class="post-excerpt">
+            Estrategias técnicas para mejorar la eficiencia y seguridad en redes de gases
+            medicinales extensas y críticas.
+          </p>
+          <div class="post-meta">
+            <time>Próximamente</time>
+            <span class="read-more read-more--muted">Ver adelanto →</span>
+          </div>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="blog-footer" aria-label="Pie de página">
+    <div class="blog-footer-inner reveal-up" style="--delay:0s">
+      <a href="/" aria-label="MCA Gases — Inicio">
+        <img src="/logo-rojo-mca.webp" alt="MCA Gases" height="56" width="auto" loading="lazy" />
+      </a>
+      <p class="blog-footer-tagline">Precisión técnica al servicio de la vida</p>
+      <div class="blog-footer-divider" aria-hidden="true"></div>
+      <p class="blog-footer-copy">
+        © 2026 MCA Gases · Concepción, Región del Biobío, Chile ·
+        <a href="mailto:direccion@mcagases.cl">direccion@mcagases.cl</a>
+      </p>
+    </div>
+  </footer>
+</BaseLayout>
+
+<style>
+  /* ── Layout base ── */
+  .blog-container {
+    background: var(--blanco-hueso);
+    padding-top: 60px;
+    min-height: 100vh;
+  }
+
+  /* ── Hero ── */
+  .blog-hero {
+    position: relative;
+    background: var(--azul-profundo);
+    color: #fff;
+    padding: 90px 6% 70px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .blog-hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 100%, rgba(27,108,168,0.30) 0%, transparent 65%),
+      linear-gradient(160deg, #0A2E52 0%, #07111f 100%);
+  }
+  .blog-hero-content { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; }
+  .blog-hero-label {
+    font-family: var(--font-heading);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--verde-clinico);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .blog-hero-label::before,
+  .blog-hero-label::after {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--verde-clinico);
+  }
+  .blog-hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .blog-hero-sub {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.7;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  /* ── Grid ── */
+  .blog-grid {
+    max-width: 1200px;
+    margin: -36px auto 80px;
+    padding: 0 6%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 28px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ── Card ── */
+  .post-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(10,46,82,0.07);
+    border: 1px solid var(--gris-linea);
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .post-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(10,46,82,0.13);
+    border-color: var(--azul-acero);
+  }
+  .post-card--soon {
+    opacity: 0.82;
+    cursor: default;
+    pointer-events: none;
+  }
+  .post-card--soon:hover { transform: none; box-shadow: 0 6px 24px rgba(10,46,82,0.07); }
+
+  .post-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+  }
+  .post-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .post-card:not(.post-card--soon):hover .post-img { transform: scale(1.04); }
+  .post-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,46,82,0.35) 0%, transparent 55%);
+  }
+  .post-soon-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(10,46,82,0.88);
+    color: rgba(255,255,255,0.8);
+    font-family: var(--font-heading);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+  }
+
+  .post-content {
+    padding: 24px 26px 22px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .post-category {
+    font-family: var(--font-heading);
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #c0392b;
+    margin-bottom: 10px;
+  }
+  .post-title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--azul-profundo);
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+  .post-excerpt {
+    font-size: 0.92rem;
+    color: #64748b;
+    line-height: 1.65;
+    margin-bottom: 18px;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .post-meta {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--gris-linea);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--gris-medio);
+  }
+  .read-more {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--azul-acero);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: gap 0.2s;
+  }
+  .post-card:hover .read-more { gap: 8px; }
+  .read-more--muted {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--gris-medio);
+  }
+
+  /* ── reveal-up (reutiliza el mismo mecanismo del index) ── */
+  .reveal-up {
+    opacity: 0;
+    transform: translateY(36px);
+    transition:
+      opacity 0.55s ease calc(var(--delay, 0s)),
+      transform 0.55s ease calc(var(--delay, 0s));
+  }
+  .reveal-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Footer ── */
+  .blog-footer {
+    background: #0e1a27;
+    padding: 60px 6%;
+    text-align: center;
+    color: #fff;
+  }
+  .blog-footer-inner { display: inline-flex; flex-direction: column; align-items: center; }
+  .blog-footer img { margin-bottom: 18px; }
+  .blog-footer-tagline {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1.4rem;
+  }
+  .blog-footer-divider { width: 50px; height: 2px; background: var(--verde-clinico); margin: 0 auto 1.6rem; }
+  .blog-footer-copy {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+    font-weight: 300;
+  }
+  .blog-footer-copy a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .blog-footer-copy a:hover { color: rgba(255,255,255,0.65); }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .blog-grid { grid-template-columns: 1fr; margin-top: -20px; }
+    .blog-hero { padding: 80px 6% 56px; }
+  }
+</style>
+
+<script>
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          obs.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+  document.querySelectorAll(".reveal-up").forEach((el) => obs.observe(el));
+</script>

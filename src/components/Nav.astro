@@ -1,0 +1,462 @@
+---
+// Nav.astro
+// Desktop: oculto en Hero, aparece al scrollear
+// Mobile/Tablet: hamburguesa + off-canvas drawer desde la derecha
+---
+
+<nav id="main-nav" aria-label="Navegación principal">
+  <div class="nav-logo">
+    <a href="/" aria-label="MCA Gases — Inicio">
+      <img src="/logo-rojo-mca.webp" alt="MCA Gases" height="38" width="auto" />
+    </a>
+  </div>
+
+  <!-- Desktop links -->
+  <ul class="nav-links" role="menubar">
+    <li role="none"><a href="#nosotros"      role="menuitem">Nosotros</a></li>
+    <li role="none"><a href="#beneficios"    role="menuitem">Beneficios</a></li>
+    <li role="none"><a href="#certificacion" role="menuitem">Certificación</a></li>
+    <li role="none"><a href="#servicios"     role="menuitem">Servicios</a></li>
+    <li role="none"><a href="#por-que"       role="menuitem">¿Por qué?</a></li>
+    <li role="none"><a href="#contacto"      role="menuitem">Contacto</a></li>
+    <li role="none"><a href="/blog"          role="menuitem">Blog</a></li>
+  </ul>
+
+  <a class="nav-cta hide-mobile" href="#contacto">Solicitar cotización</a>
+
+  <!-- Hamburger button — solo mobile/tablet -->
+  <button
+    class="nav-hamburger"
+    id="nav-hamburger"
+    aria-label="Abrir menú"
+    aria-expanded="false"
+    aria-controls="mobile-drawer"
+  >
+    <span class="ham-line"></span>
+    <span class="ham-line"></span>
+    <span class="ham-line"></span>
+  </button>
+</nav>
+
+<!-- Off-canvas overlay -->
+<div class="drawer-overlay" id="drawer-overlay" aria-hidden="true"></div>
+
+<!-- Off-canvas drawer -->
+<aside
+  class="mobile-drawer"
+  id="mobile-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menú de navegación"
+  hidden
+>
+  <div class="drawer-header">
+    <img src="/logo-rojo-mca.webp" alt="MCA Gases" height="34" width="auto" />
+    <button class="drawer-close" id="drawer-close" aria-label="Cerrar menú">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="22" height="22">
+        <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <nav aria-label="Menú móvil">
+    <ul class="drawer-links">
+      <li><a href="#nosotros"      class="drawer-link">Nosotros</a></li>
+      <li><a href="#beneficios"    class="drawer-link">Beneficios</a></li>
+      <li><a href="#certificacion" class="drawer-link">Certificación</a></li>
+      <li><a href="#servicios"     class="drawer-link">Servicios</a></li>
+      <li><a href="#por-que"       class="drawer-link">¿Por qué?</a></li>
+      <li><a href="#contacto"      class="drawer-link">Contacto</a></li>
+      <li><a href="/blog"          class="drawer-link">Blog</a></li>
+    </ul>
+  </nav>
+
+  <div class="drawer-footer">
+    <a href="#contacto" class="drawer-cta">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" width="14" height="14">
+        <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Solicitar cotización
+    </a>
+    <p class="drawer-tagline">Precisión técnica al servicio de la vida</p>
+  </div>
+</aside>
+
+<style>
+  /* ══ NAV BASE ══ */
+  nav#main-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(10, 46, 82, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 60px;
+
+    /* Oculto inicialmente — se muestra al salir del Hero */
+    transform: translateY(-100%);
+    opacity: 0;
+    transition:
+      transform 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity   0.38s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, opacity;
+  }
+
+  nav#main-nav.nav-visible {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Logo */
+  .nav-logo a { display: flex; align-items: center; }
+  .nav-logo img { display: block; transition: transform 0.25s ease; }
+  .nav-logo:hover img { transform: scale(1.05); }
+
+  /* Desktop links */
+  .nav-links {
+    display: flex;
+    gap: 0.15rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    padding: 0.4rem 0.75rem;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    outline: none;
+  }
+
+  /* Desktop CTA */
+  .nav-cta {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--verde-clinico);
+    color: #fff;
+    padding: 0.5rem 1.1rem;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--verde-claro); transform: translateY(-1px); }
+
+  /* ══ HAMBURGER BUTTON ══ */
+  .nav-hamburger {
+    display: none;                /* hidden on desktop */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s;
+  }
+  .nav-hamburger:hover { background: rgba(255, 255, 255, 0.15); }
+
+  .ham-line {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+    transform-origin: center;
+  }
+
+  /* Hamburger → X animation */
+  .nav-hamburger[aria-expanded="true"] .ham-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav-hamburger[aria-expanded="true"] .ham-line:nth-child(2) {
+    opacity: 0;
+    width: 0;
+  }
+  .nav-hamburger[aria-expanded="true"] .ham-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* ══ OVERLAY ══ */
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    background: rgba(5, 15, 30, 0.72);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .drawer-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* ══ OFF-CANVAS DRAWER ══ */
+  .mobile-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1100;
+    width: min(320px, 85vw);
+    background: #0a1e35;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    transform: translateX(100%);
+    transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+    overflow-y: auto;
+    /* hidden attr controls display; we override with flex when open */
+  }
+  .mobile-drawer:not([hidden]) {
+    display: flex;
+  }
+  .mobile-drawer.drawer-open {
+    transform: translateX(0);
+  }
+
+  /* Drawer header */
+  .drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    flex-shrink: 0;
+  }
+  .drawer-close {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+  }
+  .drawer-close:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+  /* Drawer nav links */
+  .drawer-links {
+    list-style: none;
+    padding: 1.2rem 0;
+    flex-grow: 1;
+  }
+  .drawer-links li { border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+
+  .drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 1rem 1.5rem;
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    transition: color 0.2s, background 0.2s, padding-left 0.2s;
+  }
+  .drawer-link::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    background: var(--verde-clinico);
+    border-radius: 50%;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .drawer-link:hover,
+  .drawer-link:focus-visible {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+    padding-left: 1.8rem;
+  }
+  .drawer-link:hover::before { opacity: 1; }
+
+  /* Staggered slide-in for links */
+  .drawer-links li {
+    opacity: 0;
+    transform: translateX(20px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+  .mobile-drawer.drawer-open .drawer-links li:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.07s; }
+  .mobile-drawer.drawer-open .drawer-links li:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.11s; }
+  .mobile-drawer.drawer-open .drawer-links li:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.15s; }
+  .mobile-drawer.drawer-open .drawer-links li:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.19s; }
+  .mobile-drawer.drawer-open .drawer-links li:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.23s; }
+  .mobile-drawer.drawer-open .drawer-links li:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.27s; }
+  .mobile-drawer.drawer-open .drawer-links li:nth-child(7) { opacity: 1; transform: none; transition-delay: 0.31s; }
+
+  /* Drawer footer */
+  .drawer-footer {
+    padding: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    flex-shrink: 0;
+  }
+  .drawer-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: var(--verde-clinico);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.9rem 1.2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s;
+    margin-bottom: 1rem;
+  }
+  .drawer-cta:hover { background: var(--verde-claro); }
+
+  .drawer-tagline {
+    text-align: center;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.25);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  /* ══ BREAKPOINTS ══ */
+  /* Desktop: hamburger hidden, links visible */
+  @media (min-width: 769px) {
+    .nav-hamburger { display: none !important; }
+    .mobile-drawer,
+    .drawer-overlay { display: none !important; }
+  }
+
+  /* Mobile/Tablet: hamburger visible, links hidden */
+  @media (max-width: 768px) {
+    nav#main-nav { padding: 0 1.25rem; }
+    .nav-links { display: none !important; }
+    .hide-mobile { display: none !important; }
+    .nav-hamburger { display: flex; }
+  }
+</style>
+
+<script>
+  // ── Scroll show/hide (desktop + mobile) ──
+  const nav = document.getElementById('main-nav') as HTMLElement;
+
+  function getHeroThreshold(): number {
+    const hero = document.getElementById('inicio');
+    return hero ? hero.offsetHeight * 0.55 : window.innerHeight * 0.55;
+  }
+
+  let ticking = false;
+  function updateNav(): void {
+    if (window.scrollY > getHeroThreshold()) {
+      nav.classList.add('nav-visible');
+    } else {
+      nav.classList.remove('nav-visible');
+    }
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(updateNav); ticking = true; }
+  }, { passive: true });
+  updateNav();
+
+  // ── Off-canvas drawer ──
+  const hamburger  = document.getElementById('nav-hamburger') as HTMLButtonElement;
+  const drawer     = document.getElementById('mobile-drawer') as HTMLElement;
+  const overlay    = document.getElementById('drawer-overlay') as HTMLElement;
+  const closeBtn   = document.getElementById('drawer-close') as HTMLButtonElement;
+  const drawerLinks = drawer.querySelectorAll('.drawer-link');
+
+  function openDrawer(): void {
+    drawer.removeAttribute('hidden');
+    // Force reflow so transition plays
+    drawer.getBoundingClientRect();
+    drawer.classList.add('drawer-open');
+    overlay.classList.add('active');
+    hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function closeDrawer(): void {
+    drawer.classList.remove('drawer-open');
+    overlay.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    hamburger.focus();
+    // Re-hide after transition completes
+    drawer.addEventListener('transitionend', () => {
+      if (!drawer.classList.contains('drawer-open')) {
+        drawer.setAttribute('hidden', '');
+      }
+    }, { once: true });
+  }
+
+  hamburger.addEventListener('click', () => {
+    drawer.hasAttribute('hidden') ? openDrawer() : closeDrawer();
+  });
+
+  closeBtn.addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+
+  // Close on link click and navigate
+  drawerLinks.forEach(link => {
+    link.addEventListener('click', () => closeDrawer());
+  });
+
+  // Trap focus inside drawer when open
+  drawer.addEventListener('keydown', (e: KeyboardEvent) => {
+    if (e.key === 'Escape') closeDrawer();
+    if (e.key === 'Tab') {
+      const focusable = drawer.querySelectorAll<HTMLElement>(
+        'button, a, [tabindex]:not([tabindex="-1"])'
+      );
+      const first = focusable[0];
+      const last  = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
+</script>

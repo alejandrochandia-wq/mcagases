@@ -1,0 +1,464 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+}
+
+const {
+  title = "MCA Gases — Mantención de Gases Clínicos Hospitalarios en Chile",
+  description = "Empresa certificada ASSE 6040 especialista en mantención, reparación, arriendo y venta de equipos de gases medicinales para hospitales y clínicas del Centro-Sur de Chile.",
+  canonical = "https://www.mcagases.cl/",
+  ogImage = "/logo-rojo-mca.webp",
+} = Astro.props;
+
+const siteName = "MCA Gases";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ── SEO primario ── -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow" />
+
+    <!-- ── SEO local / geo ── -->
+    <meta name="geo.region" content="CL-BI" />
+    <meta name="geo.placename" content="Concepción, Región del Biobío, Chile" />
+    <meta name="geo.position" content="-36.8270;-73.0498" />
+    <meta name="ICBM" content="-36.8270, -73.0498" />
+
+    <!-- ── Open Graph ── -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="es_CL" />
+
+    <!-- ── Twitter Card ── -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- ── Schema.org LocalBusiness ── -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "MCA Gases",
+        "description": "Empresa especialista en mantención, reparación, arriendo y venta de equipos de gases medicinales para hospitales y clínicas en Chile. Única empresa certificada ASSE 6040 Medical Gas Systems Maintenance del país.",
+        "url": "https://www.mcagases.cl",
+        "telephone": "+56981381477",
+        "email": "direccion@mcagases.cl",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Concepción",
+          "addressRegion": "Región del Biobío",
+          "addressCountry": "CL"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Chile"
+        },
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "ASSE 6040 Medical Gas Systems Maintenance"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"
+          ],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      }
+    </script>
+
+    <!-- ── Fuentes ── -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ── Variables y reset global ── -->
+    <style is:global>
+      :root {
+        --azul-profundo: #0a2e52;
+        --azul-acero: #1b6ca8;
+        --azul-medio: #2980b9;
+        --verde-clinico: #00a878;
+        --verde-claro: #00c896;
+        --blanco-hueso: #f7f9fc;
+        --blanco-puro: #ffffff;
+        --grafito: #1c2530;
+        --gris-medio: #8499a9;
+        --gris-claro: #d0dbe6;
+        --gris-linea: #e4ecf3;
+        --font-heading: "Montserrat", sans-serif;
+        --font-body: "Source Sans 3", sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: #0e1a27;
+        color: var(--grafito);
+        overflow-x: hidden;
+      }
+
+      /* Scroll reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Animaciones globales */
+      @keyframes fadeSlideUp {
+        from { opacity: 0; transform: translateY(24px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50%       { opacity: 0.5; transform: scale(1.4); }
+      }
+      @keyframes scrollLine {
+        0%   { transform: scaleY(0); transform-origin: top; }
+        50%  { transform: scaleY(1); transform-origin: top; }
+        51%  { transform: scaleY(1); transform-origin: bottom; }
+        100% { transform: scaleY(0); transform-origin: bottom; }
+      }
+
+      /* Utilidades tipográficas reutilizables */
+      .section-label {
+        font-family: var(--font-heading);
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--verde-clinico);
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .section-label::before {
+        content: "";
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--verde-clinico);
+      }
+      .section-title {
+        font-family: var(--font-heading);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+
+      /* Botones */
+      .btn-primary {
+        font-family: var(--font-heading);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: var(--verde-clinico);
+        color: #fff;
+        border: none;
+        padding: 0.9rem 2rem;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.25s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-primary:hover {
+        background: var(--verde-claro);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 168, 120, 0.35);
+      }
+      .btn-secondary {
+        font-family: var(--font-heading);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        padding: 0.9rem 2rem;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.25s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-secondary:hover {
+        border-color: rgba(255, 255, 255, 0.6);
+        color: #fff;
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar { width: 4px; }
+      ::-webkit-scrollbar-track { background: #0e1a27; }
+      ::-webkit-scrollbar-thumb { background: var(--azul-acero); border-radius: 2px; }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        background: var(--verde-clinico);
+        color: #fff;
+        font-family: var(--font-heading);
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.9rem 1.5rem;
+        border-radius: 6px;
+        z-index: 9999;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.3s ease;
+        pointer-events: none;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Responsive base */
+      @media (max-width: 768px) {
+        .hide-mobile { display: none !important; }
+      }
+
+      /* ── PRINT — equivalente exacto al original ── */
+      @media print {
+        @page { size: letter portrait; margin: 12mm 14mm; }
+
+        *, *::before, *::after {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          box-shadow: none !important;
+          text-shadow: none !important;
+          animation: none !important;
+          transition: none !important;
+        }
+
+        html, body {
+          width: 216mm;
+          background: #fff !important;
+          font-size: 9pt !important;
+        }
+
+        /* Ocultar elementos no imprimibles */
+        nav, .toast,
+        .cover-gif, .cover-bg, .cover-grid, .cover-accent-line, .cover-scroll,
+        .about-video-wrap, .cert-bg, .cert-grid-lines,
+        .why-bg, .back-bg,
+        .cover-ctas, .btn-primary, .btn-secondary,
+        .form-submit,
+        .service-card::after { display: none !important; }
+
+        img, video, canvas { filter: grayscale(100%) !important; }
+        .cover-gif img { display: none !important; }
+
+        /* Cada sección = 1 página */
+        .page {
+          page-break-before: always;
+          page-break-after: always;
+          page-break-inside: avoid;
+          break-before: page;
+          break-after: page;
+          min-height: 0 !important;
+          height: auto !important;
+          overflow: hidden !important;
+          padding: 10mm 0 8mm !important;
+          position: relative !important;
+        }
+        .page:first-child { page-break-before: avoid; break-before: avoid; }
+
+        /* PORTADA */
+        .page-cover {
+          background: #111 !important;
+          display: flex !important;
+          flex-direction: column !important;
+          justify-content: center !important;
+          padding: 14mm 12mm !important;
+        }
+        .cover-content { max-width: 100% !important; }
+        .cover-badge { border: 1px solid #666 !important; color: #ccc !important; background: #222 !important; font-size: 7pt !important; margin-bottom: 6mm !important; }
+        .cover-eyebrow { color: #aaa !important; font-size: 7pt !important; margin-bottom: 3mm !important; }
+        .cover-title { font-size: 26pt !important; color: #fff !important; margin-bottom: 4mm !important; line-height: 1.1 !important; }
+        .cover-title span { color: #bbb !important; }
+        .cover-desc { font-size: 9pt !important; color: #bbb !important; margin-bottom: 0 !important; max-width: 100% !important; }
+        .cover-stats {
+          display: flex !important; flex-direction: row !important;
+          position: static !important; transform: none !important;
+          gap: 5mm !important; margin-top: 8mm !important; width: 100% !important;
+        }
+        .cover-stat-card { flex: 1 !important; background: #222 !important; border-left: 3px solid #555 !important; padding: 4mm 5mm !important; border-radius: 3px !important; }
+        .cover-stat-num { font-size: 18pt !important; color: #fff !important; }
+        .cover-stat-label { font-size: 7pt !important; color: #aaa !important; }
+
+        /* QUIÉNES SOMOS */
+        .page-about {
+          background: #fff !important; display: grid !important;
+          grid-template-columns: 1fr 1fr !important; gap: 8mm !important;
+          padding: 10mm 0 6mm !important; align-items: start !important;
+        }
+        .about-left .section-title { font-size: 16pt !important; color: #111 !important; margin-bottom: 3mm !important; }
+        .about-left .section-title span { color: #444 !important; }
+        .about-text { font-size: 8.5pt !important; color: #333 !important; margin-bottom: 3mm !important; line-height: 1.5 !important; }
+        .about-metrics { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 3mm !important; }
+        .metric-card { border: 1px solid #ccc !important; border-top: 2px solid #555 !important; padding: 3mm !important; background: #f7f7f7 !important; border-radius: 3px !important; }
+        .metric-num { font-size: 14pt !important; color: #111 !important; }
+        .metric-num span { font-size: 9pt !important; color: #555 !important; }
+        .metric-label { font-size: 7pt !important; color: #666 !important; }
+        .about-right { display: flex !important; flex-direction: column !important; gap: 4mm !important; }
+        .about-map-container { background: #222 !important; border-radius: 5px !important; padding: 5mm !important; }
+        .about-map-title { color: #aaa !important; font-size: 7pt !important; margin-bottom: 3mm !important; }
+        .region-item { color: #ddd !important; font-size: 8pt !important; border-bottom-color: rgba(255,255,255,0.1) !important; padding: 1.5mm 0 !important; }
+        .region-dot { background: #aaa !important; }
+        .asse-badge-large { background: #333 !important; border-color: #555 !important; padding: 3mm !important; }
+        .asse-icon { background: #555 !important; width: 32px !important; height: 32px !important; }
+        .asse-badge-text h3 { color: #ddd !important; font-size: 7pt !important; }
+        .asse-badge-text p { color: #bbb !important; font-size: 7pt !important; }
+        .section-label { font-size: 6.5pt !important; }
+        .section-label::before { background: #555 !important; }
+
+        /* CERTIFICACIÓN */
+        .page-cert { background: #111 !important; padding: 10mm 0 6mm !important; }
+        .cert-content { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8mm !important; align-items: start !important; }
+        .cert-left .section-title { font-size: 15pt !important; color: #fff !important; margin-bottom: 3mm !important; line-height: 1.2 !important; }
+        .cert-left .section-title span { color: #aaa !important; }
+        .cert-desc { font-size: 8pt !important; color: #bbb !important; margin-bottom: 4mm !important; line-height: 1.5 !important; }
+        .cert-benefits { gap: 3mm !important; }
+        .cert-benefit-icon { width: 28px !important; height: 28px !important; background: #333 !important; border-color: #555 !important; }
+        .cert-benefit-icon svg { stroke: #aaa !important; width: 13px !important; height: 13px !important; }
+        .cert-benefit-text h3 { color: #fff !important; font-size: 8pt !important; }
+        .cert-benefit-text p { color: #aaa !important; font-size: 7pt !important; }
+        .cert-seal { background: #1a1a1a !important; border: 1px solid #444 !important; padding: 5mm !important; border-radius: 6px !important; }
+        .cert-seal img { width: 110px !important; height: auto !important; filter: grayscale(100%) !important; display: block !important; margin: 0 auto 3mm !important; }
+        .cert-seal-cta { color: #aaa !important; font-size: 7pt !important; }
+        .cert-guarantees { background: #1a1a1a !important; border: 1px solid #333 !important; padding: 4mm !important; }
+        .cert-guarantees-label { color: #888 !important; font-size: 7pt !important; }
+        .cert-guarantees li { color: #aaa !important; font-size: 7pt !important; }
+
+        /* SERVICIOS */
+        .page-services { background: #fff !important; padding: 8mm 0 6mm !important; }
+        .services-header { margin-bottom: 5mm !important; }
+        .services-header .section-title { font-size: 14pt !important; color: #111 !important; margin-bottom: 2mm !important; }
+        .services-header p { font-size: 8pt !important; color: #555 !important; }
+        .services-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 4mm !important; }
+        .service-card { padding: 4mm !important; border-radius: 4px !important; border: 1px solid #ccc !important; background: #fff !important; }
+        .service-icon { width: 36px !important; height: 36px !important; margin-bottom: 3mm !important; }
+        .service-icon.blue, .service-icon.green { background: #eee !important; }
+        .service-icon svg { stroke: #555 !important; }
+        .service-title { font-size: 9pt !important; color: #111 !important; margin-bottom: 2mm !important; }
+        .service-desc { font-size: 7.5pt !important; color: #555 !important; margin-bottom: 2mm !important; line-height: 1.4 !important; }
+        .service-features li { font-size: 7pt !important; color: #444 !important; }
+        .service-features li::before { background: #666 !important; }
+        .service-tag { display: none !important; }
+
+        /* POR QUÉ ELEGIRNOS */
+        .page-why { background: #111 !important; padding: 8mm 0 6mm !important; }
+        .why-header { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8mm !important; margin-bottom: 5mm !important; align-items: end !important; }
+        .why-header .section-title { font-size: 15pt !important; color: #fff !important; margin-bottom: 2mm !important; }
+        .why-header p { font-size: 8pt !important; color: #aaa !important; }
+        .why-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 4mm !important; }
+        .why-card { background: #1e1e1e !important; border: 1px solid #333 !important; padding: 4mm !important; border-radius: 4px !important; }
+        .why-card-num { font-size: 16pt !important; color: rgba(255,255,255,0.06) !important; margin-bottom: 2mm !important; }
+        .why-card-icon { width: 30px !important; height: 30px !important; background: #333 !important; margin-bottom: 2mm !important; }
+        .why-card-icon svg { stroke: #aaa !important; width: 15px !important; height: 15px !important; }
+        .why-card h3 { color: #fff !important; font-size: 8pt !important; margin-bottom: 1mm !important; }
+        .why-card p { font-size: 7pt !important; color: #aaa !important; line-height: 1.4 !important; }
+
+        /* CONTACTO */
+        .page-contact {
+          background: #fff !important; display: grid !important;
+          grid-template-columns: 1fr 1fr !important; gap: 8mm !important;
+          padding: 8mm 0 6mm !important; align-items: start !important;
+        }
+        .contact-left .section-title { font-size: 15pt !important; color: #111 !important; margin-bottom: 2mm !important; }
+        .contact-left .section-title span { color: #444 !important; }
+        .contact-desc { font-size: 8pt !important; color: #555 !important; margin-bottom: 4mm !important; line-height: 1.5 !important; }
+        .contact-item { gap: 3mm !important; margin-bottom: 0 !important; }
+        .contact-item-icon { width: 32px !important; height: 32px !important; background: #eee !important; }
+        .contact-item-icon svg { stroke: #555 !important; }
+        .contact-item-text span { font-size: 6.5pt !important; color: #888 !important; }
+        .contact-item-text a, .contact-item-text p { font-size: 8.5pt !important; color: #111 !important; }
+        .contact-right { background: #1a1a1a !important; border-radius: 6px !important; padding: 5mm !important; position: static !important; }
+        .contact-right h3 { color: #fff !important; font-size: 9pt !important; margin-bottom: 1mm !important; }
+        .contact-right > p { color: #aaa !important; font-size: 7.5pt !important; margin-bottom: 4mm !important; }
+        .form-group { margin-bottom: 3mm !important; }
+        .form-group label { font-size: 6.5pt !important; color: #aaa !important; margin-bottom: 1mm !important; }
+        .form-group input, .form-group select { background: #2a2a2a !important; border: 1px solid #444 !important; color: #ddd !important; font-size: 8pt !important; padding: 2mm 3mm !important; }
+        .form-group textarea { display: none !important; }
+        .form-row { grid-template-columns: 1fr 1fr !important; gap: 3mm !important; }
+        .urgencias-banner { display: none !important; }
+
+        /* FOOTER */
+        .page-back { background: #111 !important; padding: 10mm 0 !important; min-height: 0 !important; }
+        .back-logo img { filter: brightness(0) invert(1) grayscale(1) !important; height: 60px !important; }
+        .back-tagline { color: #888 !important; font-size: 9pt !important; margin-bottom: 5mm !important; }
+        .back-divider { background: #666 !important; margin-bottom: 5mm !important; }
+        .back-asse { background: #222 !important; border-color: #555 !important; color: #ccc !important; font-size: 7.5pt !important; margin-bottom: 4mm !important; }
+        .back-copy { color: #666 !important; font-size: 7pt !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <slot />
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      // Scroll reveal global
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+      // Smooth scroll para anclas
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.querySelector(a.getAttribute("href") as string);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    </script>
+  </body>
+</html>
